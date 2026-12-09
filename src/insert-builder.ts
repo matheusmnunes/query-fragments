@@ -22,7 +22,7 @@ export const insertBuilder = (): InsertBuilder => {
             }
 
            query = query.concat(
-               generateColumnsInsert(data, currentTable)
+               SQL` ${generateColumnsInsert(data, currentTable)}`
            );
        
            query = query.concat(

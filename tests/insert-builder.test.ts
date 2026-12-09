@@ -20,7 +20,7 @@ it('omits the schema alias from INSERT columns while preserving values and SELEC
         .build();
 
     expect(query.sql).toBe(
-        'INSERT INTO clients_phones(client_id, phone_type_id, number, main) VALUES (?, ?, ?, ?)',
+        'INSERT INTO clients_phones (client_id, phone_type_id, number, main) VALUES (?, ?, ?, ?)',
     );
     expect(query.values).toEqual([30, 1, '11999999999', 0]);
     expect(selectAll(phones, { as: false }).sql).toBe(
