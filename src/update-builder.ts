@@ -4,12 +4,12 @@ import { generateFilters, whereBuilder, generateValuesUpdate } from './core.js';
 
 import type { UpdateBuilder, WhereBuilder, SelectBuilder } from './builder-types.js';
 
-export const updateBuilder = (cfg = { alias: false, quote: true }): UpdateBuilder => {
+export const updateBuilder = (cfg: { alias?: boolean; quote?: boolean; prefix?: boolean } = {}): UpdateBuilder => {
     let query = empty;
     let currentTable: TableColumns<Columns> | null = null;
-    const alias = cfg.alias;
-    const quote = cfg.quote;
-    const prefix = cfg.alias;
+    const alias = cfg.alias ?? false;
+    const quote = cfg.quote ?? true;
+    const prefix = cfg.prefix ?? alias;
 
     const mainBuilder: UpdateBuilder = {
         table(table: TableColumns<Columns>) {

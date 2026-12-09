@@ -231,7 +231,7 @@ const generateColumnsInsert = (data: EnumType, table: TableColumns<Columns>): Fr
     const columnsForInsert = SQL`(`
         .concat(
             b.columns
-                .map((x) => SQL`${x}`)
+                .map((x) => SQL`${c(x, { prefix: false, as: false, quote: true })}`)
                 .reduce((a, x, i) => a.concat(x).concat(i < count - 1 ? ', ' : empty),empty),
         )
         .concat(')');

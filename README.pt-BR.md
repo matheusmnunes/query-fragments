@@ -367,6 +367,11 @@ const query = insertBuilder()
 
 ## Update
 
+`updateBuilder({ alias: true, prefix: false, quote: true })` declara o
+alias da tabela sem prefixar as colunas no `SET` e no `WHERE`.
+Todas as opções são opcionais: `alias` tem padrão `false`, `quote` tem padrão
+`true` e `prefix` acompanha `alias` quando não informado explicitamente.
+
 ```ts
 const query = updateBuilder()
     .table(clients)
