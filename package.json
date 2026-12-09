@@ -1,6 +1,6 @@
 {
   "name": "query-fragments",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compose typed SQL using reusable SQL fragments. Fluent builders are optional.",
   "license": "MIT",
   "author": "Matheus Nunes",
@@ -56,7 +56,7 @@
     "sqlite",
     "mariadb",
     "sql-string-ts"
-  ] ,
+  ],
   "peerDependencies": {
     "sql-string-ts": "^0.1.3",
     "zod": "^4.0.0"
