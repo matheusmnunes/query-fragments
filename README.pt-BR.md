@@ -18,7 +18,7 @@ ${generateJoins(joins)}
 WHERE
     ${generateFilters(clients, filters)}
 ${generateSort(sort)}
-${generatePagination(20, 0)}
+LIMIT ${generatePagination(0, 20)}
 `;
 ```
 
@@ -148,7 +148,7 @@ ${generateSort([
         direction: "ASC"
     }
 ])}
-${generatePagination(20, 0)}
+LIMIT ${generatePagination(0, 20)}
 `;
 ```
 
@@ -166,7 +166,7 @@ WHERE
     c.active = $1
 ORDER BY
     c.name ASC
-LIMIT 20 OFFSET 0
+LIMIT $2 OFFSET $3
 ```
 
 ---
@@ -345,7 +345,7 @@ const query = selectBuilder()
         column: clients.name,
         direction: "ASC"
     })
-    .pagination(20, 0)
+    .pagination(0, 20)
     .build();
 ```
 

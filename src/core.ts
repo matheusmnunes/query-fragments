@@ -196,7 +196,7 @@ const generateSort = (...sorts: SortColumn[]): Fragment => {
 const generatePagination = (start:number, limit:number = 10): Fragment => {
     if(start < 0 || limit <= 0) return empty;
 
-    return SQL` ${start}, ${limit}`
+    return SQL` ${bind(limit)} OFFSET ${bind(start)}`
 }
 
 const colsForInsert = (data: EnumType, table: TableColumns<Columns>): { data: EnumType; columns: ColumnMeta<Columns>[] } => {
