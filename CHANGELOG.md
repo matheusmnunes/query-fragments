@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado
+
+### Corrigido
+
+- `generatePagination` e `.pagination()` passam a gerar `LIMIT ... OFFSET ...`, aceito pelo PostgreSQL, no lugar de `LIMIT start, limit`.
+- Os valores de paginação passam por `bind()`: viram sempre parâmetros, na ordem `[limit, start]`.
+- Exemplos de paginação dos READMEs, que informavam limite 0.
+
 ## 0.1.1
 
 ### Corrigido
